@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { DEVELOPER_INFO as D, VISIBLE_JOURNEY } from '../data/portfolioData';
+import { DEVELOPER_INFO as D } from '../data/portfolioData';
 
 export const NAV = [
   { id: 'services', label: 'Services' },
   { id: 'work', label: 'Projects' },
   { id: 'stack', label: 'Tech stack' },
-  ...(VISIBLE_JOURNEY.length ? [{ id: 'journey', label: 'Journey' }] : []),
+  { id: 'journey', label: 'Journey' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -22,6 +22,7 @@ export const Navbar = () => {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle('dark', next);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#0b0c0f' : '#fafafa');
     try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch { /* storage unavailable */ }
   };
 
@@ -44,7 +45,7 @@ export const Navbar = () => {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
@@ -59,7 +60,7 @@ export const Navbar = () => {
           <span>{D.name}</span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((l) => (
             <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined}
               className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${active === l.id ? 'bg-subtle font-medium text-fg' : 'text-muted hover:text-fg'}`}>
@@ -69,13 +70,13 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* <button onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+          <button onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
             className="grid size-9 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-fg">
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button> */}
+          </button>
           <a href="#contact" className="btn-primary hidden !py-2 sm:inline-flex">Let’s talk</a>
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Toggle menu"
-            className="grid size-9 place-items-center rounded-full border border-line bg-surface md:hidden">
+            className="grid size-9 place-items-center rounded-full border border-line bg-surface lg:hidden">
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
@@ -83,7 +84,7 @@ export const Navbar = () => {
 
       <div aria-hidden className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent via-pink-500 to-cyan-500" style={{ width: `${progress * 100}%` }} />
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="animate-fade-in h-[calc(100dvh-4rem)] overflow-y-auto bg-bg px-5 py-6 md:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="animate-fade-in h-[calc(100dvh-4rem)] overflow-y-auto bg-bg px-5 py-6 lg:hidden">
           {NAV.map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="block border-b border-line py-4 text-2xl font-semibold">{l.label}</a>
           ))}

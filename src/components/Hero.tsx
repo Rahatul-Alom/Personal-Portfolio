@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Sparkles } from 'lucide-react';
 import { DEVELOPER_INFO as D, PROJECTS, SERVICES, TECH_ITEMS } from '../data/portfolioData';
+import { ready } from '../loader';
 
-const ROLES = ['Full-Stack Developer', 'Web Application Builder', 'Business Systems Engineer'];
+const ROLES = ['Full-Stack Developer', 'AI Integration Developer', 'Web Application Builder', 'Business Systems Engineer'];
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
@@ -10,9 +11,11 @@ const Typewriter = () => {
   const [i, setI] = useState(0);
   const [n, setN] = useState(0);
   const [del, setDel] = useState(false);
+  const [on, setOn] = useState(false);
   const still = reduced();
+  useEffect(() => { ready.then(() => setOn(true)); }, []);
   useEffect(() => {
-    if (still) return;
+    if (still || !on) return;
     const w = ROLES[i];
     const wait = !del && n === w.length ? 1600 : del ? 35 : 70;
     const t = setTimeout(() => {
@@ -22,7 +25,7 @@ const Typewriter = () => {
       else { setDel(false); setI((i + 1) % ROLES.length); }
     }, wait);
     return () => clearTimeout(t);
-  }, [i, n, del, still]);
+  }, [i, n, del, still, on]);
   return <span>{still ? ROLES[0] : ROLES[i].slice(0, n)}<span className="blink ml-0.5 inline-block h-[1.1em] w-0.5 bg-accent align-middle" /></span>;
 };
 
@@ -40,14 +43,23 @@ const Count = ({ to }: { to: number }) => {
       const tick = (t: number) => { const p = Math.min((t - s) / 1400, 1); setV(Math.round(to * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     });
-    io.observe(el);
-    return () => io.disconnect();
+    let alive = true;
+    ready.then(() => alive && io.observe(el));
+    return () => { alive = false; io.disconnect(); };
   }, [to]);
   return <span ref={ref}>{v}</span>;
 };
 
 const STATS = [[PROJECTS.length, 'Featured projects'], [TECH_ITEMS.length, 'Technologies'], [SERVICES.length, 'Core services']] as const;
-const FLOAT = ['-left-10 top-12', '-right-6 top-1/3', '-left-6 bottom-16'];
+// Badges sit on the card's edges and empty areas so they never cover its content.
+// [x, y] is how far each one slowly drifts, in px; the ranges keep them clear of the text.
+const BADGES = [
+  { label: 'Tailwind CSS', pos: '-top-5 left-10', drift: [26, -7], sec: 13 },
+  { label: 'Next.js', pos: '-top-5 right-12', drift: [-24, -8], sec: 15 },
+  { label: 'PHP · Laravel', pos: '-right-6 top-11', drift: [12, 14], sec: 14 },
+  { label: 'JavaScript', pos: '-right-6 top-34', drift: [14, -12], sec: 16 },
+  { label: 'React', pos: '-bottom-5 left-10', drift: [30, 8], sec: 14 },
+];
 
 export const Hero = () => (
   <section id="hero" className="relative overflow-hidden pb-24 pt-32 sm:pt-40">
@@ -67,7 +79,8 @@ export const Hero = () => (
           {D.headlineLine1} {D.headlineLine2} <span className="grad-text">{D.headlineLine3}</span>
         </h1>
         <p className="rise mt-5 text-xl font-medium sm:text-2xl" style={d(200)}><Typewriter /></p>
-        <p className="rise mt-5 max-w-xl text-lg leading-relaxed text-muted" style={d(300)}>{D.subheadline}</p>
+        <p className="rise mt-5 max-w-xl text-balance text-lg font-medium leading-relaxed" style={d(250)}>{D.tagline}</p>
+        <p className="rise mt-2 max-w-xl text-lg leading-relaxed text-muted" style={d(300)}>{D.subheadline}</p>
         <div className="rise mt-8 flex flex-wrap gap-3" style={d(400)}>
           <a href="#work" className="btn-primary group shadow-lg shadow-accent/30">View my work <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></a>
           <a href="#contact" className="btn-ghost">Contact me</a>
@@ -79,16 +92,21 @@ export const Hero = () => (
         </dl>
       </div>
 
-      <div className="rise relative" style={d(300)}>
-        {TECH_ITEMS.slice(0, 3).map((t, i) => (
-          <span key={t.name} className={`animate-float absolute z-10 hidden items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium shadow-xl lg:flex ${FLOAT[i]}`} style={{ animationDelay: `${-i * 2}s` }}>
-            <span className="size-2 rounded-full bg-accent" />{t.name}
+      <div className="rise" style={d(300)}><div className="animate-float relative">
+        {BADGES.map(({ label, pos, drift: [x, y], sec }, i) => (
+          <span key={label} className={`animate-drift absolute z-10 hidden items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium shadow-xl lg:flex ${pos}`}
+            style={{ '--x': `${x}px`, '--y': `${y}px`, animationDuration: `${sec}s`, animationDelay: `${-i * 3}s` } as CSSProperties}>
+            <span className="size-2 rounded-full bg-accent" />{label}
           </span>
         ))}
-        <aside className="animate-float card relative p-6 shadow-2xl shadow-accent/15 backdrop-blur sm:p-8" aria-label="Profile summary">
+        <a href="#ai" className="animate-drift absolute -bottom-6 right-8 z-10 hidden rounded-full bg-linear-to-r from-accent via-pink-500 to-cyan-500 p-0.5 text-sm font-semibold shadow-xl shadow-accent/40 lg:block"
+          style={{ '--x': '-22px', '--y': '6px', animationDuration: '15s' } as CSSProperties}>
+          <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-surface px-4 py-2"><Sparkles className="size-4 text-pink-500" />AI Integration</span>
+        </a>
+        <aside className="card relative p-6 shadow-2xl shadow-accent/15 backdrop-blur sm:p-8" aria-label="Profile summary">
           <div className="flex items-center gap-4">
-            <span className="relative grid size-16 shrink-0 place-items-center">
-              <span className="animate-spin-slow absolute inset-0 rounded-2xl bg-[conic-gradient(from_0deg,var(--accent),#ec4899,#06b6d4,var(--accent))]" />
+            <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl">
+              <span className="animate-spin-slow absolute -inset-4 bg-[conic-gradient(from_0deg,var(--accent),#ec4899,#06b6d4,var(--accent))]" />
               <span className="relative grid size-[58px] place-items-center rounded-[14px] bg-surface font-mono text-lg font-medium text-accent">RA</span>
             </span>
             <div><p className="text-lg font-semibold">{D.name}</p><p className="text-sm text-muted">{D.title}</p></div>
@@ -97,15 +115,15 @@ export const Hero = () => (
           <p className="text-sm font-medium">What I build</p>
           <ul className="mt-3 space-y-2.5">
             {SERVICES.map((s) => (
-              <li key={s.number} className="rounded-xl bg-subtle px-4 py-3 transition hover:translate-x-1 hover:bg-accent/10">
-                <p className="text-sm font-medium">{s.title}</p>
+              <li key={s.number} className={`rounded-xl px-4 py-3 transition hover:translate-x-1 ${s.featured ? 'bg-accent/15 ring-1 ring-accent/50' : 'bg-subtle hover:bg-accent/10'}`}>
+                <p className="flex items-center gap-2 text-sm font-medium">{s.title}{s.featured && <Sparkles className="size-4 text-accent" />}</p>
                 <p className="mt-0.5 text-sm text-muted">{s.tagline}</p>
               </li>
             ))}
           </ul>
           <a href={`mailto:${D.email}`} className="mt-6 flex items-center gap-2 text-sm text-muted transition hover:text-accent"><Mail className="size-4" />{D.email}</a>
         </aside>
-      </div>
+      </div></div>
     </div>
   </section>
 );

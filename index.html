@@ -1,25 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rahatul Alom — Full-Stack Web Developer</title>
     <meta name="description" content="Full-Stack Web Developer building modern web applications, business systems and practical digital experiences." />
-    <meta name="keywords" content="Full-Stack Developer, Next.js, React, Tailwind CSS, Express.js, Laravel, PHP, MySQL, MongoDB" />
+    <meta name="keywords" content="Full-Stack Developer, AI Integration, Next.js, React, Tailwind CSS, Express.js, Laravel, PHP, MySQL, PostgreSQL, SQLite, MongoDB" />
     <meta name="author" content="Rahatul Alom" />
     <meta property="og:title" content="Rahatul Alom — Full-Stack Web Developer" />
     <meta property="og:description" content="Full-Stack Web Developer building modern web applications, business systems and practical digital experiences." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0c0f" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ERA%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-    <script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+    <!-- Loaded without blocking, so the intro can paint straight away. -->
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" /><style>#loader{display:none}</style></noscript>
+    <style>
+      #loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;gap:.5em;background:#fafafa;color:#18181b;font:600 clamp(1.25rem,6vw,2.75rem)/1.2 ui-monospace,Consolas,Menlo,monospace;transition:opacity .35s ease}
+      .dark #loader{background:#0b0c0f;color:#f4f4f5}
+      #loader.done{opacity:0;pointer-events:none}
+      .ld-word{display:flex;transition:transform .35s ease}
+      .done .ld-word{transform:scale(1.05)}
+      .ld-tag{color:#818cf8}
+      .ld-name{position:relative;display:flex;margin:0 .25ch}
+      .ld-c{display:block;width:1ch;height:1.2em;overflow:hidden}
+      .ld-c i{display:block;font-style:normal;animation:ld-roll .55s cubic-bezier(.2,.8,.2,1) calc(var(--i)*45ms) both}
+      .ld-c b{display:block;height:1.2em;font-weight:inherit;color:#818cf8}
+      .ld-c b:nth-child(2){color:#ec4899}.ld-c b:nth-child(3){color:#06b6d4}.ld-c b:last-child{color:inherit}
+      .ld-cur{position:absolute;left:0;top:.1em;width:.12em;height:1em;background:#818cf8;animation:ld-type .54s linear both,ld-out .2s .85s both}
+      .ld-bar{height:2px;border-radius:2px;background:linear-gradient(90deg,#818cf8,#ec4899,#06b6d4);transform-origin:left;animation:ld-bar 1.05s cubic-bezier(.4,0,.2,1) both}
+      @keyframes ld-roll{from{transform:translateY(0);opacity:0}25%{opacity:1}to{transform:translateY(-80%)}}
+      @keyframes ld-type{from{transform:translateX(0)}to{transform:translateX(12ch)}}
+      @keyframes ld-out{to{opacity:0}}
+      @keyframes ld-bar{from{transform:scaleX(0)}}
+      @media (prefers-reduced-motion:reduce){#loader *{animation-duration:.01ms!important;animation-delay:0s!important}}
+    </style>
+    <!-- Dark is the default; light only applies when the visitor picked it with the toggle. -->
+    <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark');document.querySelector('meta[name="theme-color"]').content='#fafafa'}}catch(e){}</script>
   </head>
   <body>
+    <!-- Intro: each letter rolls through code symbols and lands. CSS only (transform/opacity), so it stays smooth while the app loads. src/loader.ts removes it. -->
+    <div id="loader" aria-hidden="true">
+      <div class="ld-word"><span class="ld-tag">&lt;</span><span class="ld-name"></span><span class="ld-tag">/&gt;</span></div>
+      <div class="ld-bar"></div>
+    </div>
+    <script>
+      document.querySelector('.ld-name').innerHTML=[].map.call('RAHATUL ALOM',function(c,i){
+        if(c===' ')return '<span class="ld-c"></span>';
+        var g='{}[]()=;/*+01#$'.split('').sort(function(){return Math.random()-.5}).slice(0,4).concat(c);
+        return '<span class="ld-c" style="--i:'+i+'"><i><b>'+g.join('</b><b>')+'</b></i></span>'}).join('')+'<span class="ld-cur"></span>';
+    </script>
     <div id="root"></div>
     <noscript>This portfolio needs JavaScript. Contact: muhammadrahatulalom@gmail.com</noscript>
     <script type="module" src="/src/main.tsx"></script>

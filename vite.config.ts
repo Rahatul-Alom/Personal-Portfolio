@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig, Plugin} from 'vite';
+import {defineConfig, loadEnv, Plugin} from 'vite';
 
 // LINT.IfChange(aistudio_media_plugin)
 function aistudioMediaPlugin(): Plugin {
@@ -64,9 +64,37 @@ function aistudioMediaPlugin(): Plugin {
 }
 // LINT.ThenChange(//depot/google3/java/com/google/alkali/boq/makersuite/applet_dev_service/templates/initializers/react_theme/vite.config.ts:aistudio_media_plugin)
 
+// Serves api/contact.js during `npm run dev`, so the form works locally as it does once deployed.
+function contactApiPlugin(): Plugin {
+  return {
+    name: 'contact-api-dev',
+    configureServer(server) {
+      Object.assign(process.env, loadEnv(server.config.mode, server.config.root, ['TELEGRAM_', 'GMAIL_', 'CONTACT_']));
+      server.middlewares.use('/api/contact', async (req, res, next) => {
+        try {
+          if (req.method !== 'POST') { res.statusCode = 405; res.end(); return; }
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(chunk as Buffer);
+          const {POST} = await server.ssrLoadModule('/api/contact.js');
+          const response: Response = await POST(new Request('http://localhost/api/contact', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: Buffer.concat(chunks).toString('utf8'),
+          }));
+          res.statusCode = response.status;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(await response.text());
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), aistudioMediaPlugin()],
+    plugins: [react(), tailwindcss(), aistudioMediaPlugin(), contactApiPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

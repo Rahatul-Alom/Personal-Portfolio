@@ -6,7 +6,7 @@ export interface Project {
   tagline: string;
   description: string;
   technologies: string[];
-  mockupType: 'erp' | 'ecommerce' | 'webapp';
+  mockupType: 'erp' | 'ecommerce' | 'webapp' | 'mobile';
   liveUrl?: string;
   caseStudyUrl?: string;
   repoUrl?: string;
@@ -30,6 +30,7 @@ export interface ServiceItem {
   description: string;
   technologies: string[];
   deliverables: string[];
+  featured?: boolean;
 }
 
 export interface JourneyItem {

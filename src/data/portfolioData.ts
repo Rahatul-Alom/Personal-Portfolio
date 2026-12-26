@@ -8,6 +8,7 @@ export const DEVELOPER_INFO = {
   headlineLine3: 'experiences.',
   subheadline:
     'Full-Stack Web Developer building modern web applications, business systems and practical digital experiences.',
+  tagline: 'From building software for clients to leading how it gets delivered.',
   introLabel: '01 / INTRO',
   introHeadline: 'I build software for real-world problems.',
   introDescription:
@@ -21,6 +22,7 @@ export const DEVELOPER_INFO = {
 };
 
 export const CORE_TECH_LIST = [
+  'AI Integration',
   'HTML',
   'CSS',
   'Tailwind CSS',
@@ -111,6 +113,20 @@ export const TECH_ITEMS: TechItem[] = [
     tag: 'Relational SQL',
   },
   {
+    name: 'PostgreSQL',
+    category: 'database',
+    role: 'Relational Database',
+    description: 'Complex queries, JSON columns, full-text search, and dependable transactions for growing systems.',
+    tag: 'Advanced SQL',
+  },
+  {
+    name: 'SQLite',
+    category: 'database',
+    role: 'Embedded Database',
+    description: 'Lightweight file-based storage for mobile apps, offline data, prototypes, and small tools.',
+    tag: 'Embedded SQL',
+  },
+  {
     name: 'MongoDB',
     category: 'database',
     role: 'NoSQL Document Store',
@@ -120,6 +136,21 @@ export const TECH_ITEMS: TechItem[] = [
 ];
 
 export const SERVICES: ServiceItem[] = [
+  {
+    number: '00',
+    featured: true,
+    title: 'AI integration',
+    tagline: 'AI that works inside the software you already use.',
+    description:
+      'I connect AI models to your website, database and documents, so people can ask a question in plain words, get an answer from your own data and act on it straight away.',
+    technologies: [],
+    deliverables: [
+      'Chat assistants that answer from your data',
+      'Reading invoices, forms and documents',
+      'Search that understands what people mean',
+      'Automatic replies, reminders and reports',
+    ],
+  },
   {
     number: '01',
     title: 'Web applications',
@@ -172,10 +203,12 @@ export const PROJECTS: Project[] = [
     category: 'SaaS · Business system',
     tagline: 'A practical SaaS & ERP system designed around real-world operational workflows.',
     description:
-      'A practical multi-tenant SaaS and ERP system designed around real-world operational workflows. Built with a robust backend architecture, role-based authorization matrices, and transactional data integrity.',
+      'A practical multi-tenant SaaS and ERP system designed around real-world operational workflows. Built with a robust backend architecture, role-based authorization matrices, transactional data integrity, and AI that analyses business data as it comes in.',
     technologies: ['PHP', 'Laravel', 'MySQL', 'JavaScript'],
     mockupType: 'erp',
     highlights: [
+      'AI integration for plain-language questions and smart suggestions',
+      'Real-time data analysis across sales, stock and orders',
       'Granular role-based permission matrices across operational departments',
       'ACID-compliant inventory and workflow dispatch transaction ledger',
       'Optimized indexed queries in MySQL for fast record lookups',
@@ -192,10 +225,11 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce · Web application',
     tagline: 'High-performance commerce experience with cart synchronization and checkout pipeline.',
     description:
-      'A complete e-commerce solution focused on conversion speed, structured product indexing, secure checkout processing, and real-time order status management.',
+      'A complete e-commerce solution focused on conversion speed, structured product indexing, secure checkout processing, real-time order status management, and an AI chatbot that helps shoppers.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     mockupType: 'ecommerce',
     highlights: [
+      'AI chatbot that answers questions and suggests products',
       'Persistent cart state synchronization across client interactions',
       'Structured catalog search and categorical attribute filtering',
       'Secure checkout pipeline with server-side validation',
@@ -225,39 +259,51 @@ export const PROJECTS: Project[] = [
       'Built with Next.js and React delivering optimized UI rendering. An Express.js backend handles authentication tokens and API coordination, while MongoDB provides flexible collection storage.',
     databaseSchema: ['workspaces', 'tasks', 'telemetry_logs', 'user_preferences', 'audit_events'],
   },
+  {
+    id: 'mobile-app',
+    number: '04',
+    title: 'Mobile app development',
+    category: 'Mobile · Android & iOS',
+    tagline: 'Mobile apps connected to the same backend as your website.',
+    description:
+      'Mobile apps for Android and iPhone that feel quick and simple to use. They connect to the same backend as your website, so customers, orders and data stay in one place.',
+    technologies: ['Android', 'iOS', 'REST API', 'Push notifications'],
+    mockupType: 'mobile',
+    highlights: [
+      'One consistent experience on Android and iPhone',
+      'Push notifications for orders, bookings and reminders',
+      'Secure sign-in and live sync with your web system',
+      'AI features such as chat and smart suggestions inside the app',
+    ],
+    architectureDetails:
+      'The app talks to a REST API shared with the web application, so business rules live in one place. Sign-in uses tokens, and push notifications are sent from the server when something changes.',
+    databaseSchema: ['users', 'devices', 'bookings', 'notifications'],
+  },
 ];
 
 export const JOURNEY_ITEMS: JourneyItem[] = [
   {
     number: '01',
-    date: '[DATE]',
-    role: '[ROLE / PROJECT]',
-    company: '[PROJECT / COMPANY]',
+    date: '2024 – Present',
+    role: 'Full-Stack Developer',
+    company: 'Upwork',
     description:
-      '[DESCRIPTION] — Architected full-stack web solutions, developed modular frontend components in React and Next.js, and implemented secure backend endpoints.',
-    technologies: ['React', 'Next.js', 'Tailwind CSS', 'JavaScript'],
+      'I work with clients on Upwork to plan, build and improve web applications, from the first screen to the database behind it. The work covers responsive interfaces, secure APIs, business systems, online stores, mobile apps and AI features, with clear updates at every step.',
+    technologies: [
+      'HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'React', 'Next.js', 'Express.js', 'PHP', 'Laravel',
+      'MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'REST API', 'AI integration', 'Mobile app development',
+    ],
   },
   {
     number: '02',
-    date: '[DATE]',
-    role: '[ROLE / PROJECT]',
-    company: '[PROJECT / COMPANY]',
+    date: '2026 – Present',
+    role: 'Chief Operating Officer (COO)',
+    company: 'Vortex5',
     description:
-      '[DESCRIPTION] — Designed and deployed backend systems using Laravel and Express.js, structured relational database tables in MySQL, and optimized transactional workflows.',
-    technologies: ['PHP', 'Laravel', 'Express.js', 'MySQL'],
-  },
-  {
-    number: '03',
-    date: '[DATE]',
-    role: '[ROLE / PROJECT]',
-    company: '[PROJECT / COMPANY]',
-    description:
-      '[DESCRIPTION] — Engineered scalable data models in MongoDB, built custom administrative interfaces, and streamlined business operations with accessible web tools.',
-    technologies: ['MongoDB', 'Express.js', 'JavaScript', 'HTML/CSS'],
+      'I lead day-to-day operations and keep projects moving from plan to delivery. I shape how systems are designed, review the architecture and code, and check quality and security before release. I also study how the team works, so each project runs more smoothly than the last.',
+    technologies: [
+      'System design', 'System & code review', 'Operational analysis', 'Project monitoring',
+      'Process optimization', 'Quality control', 'Security & bug analysis',
+    ],
   },
 ];
-
-const isDraft = (j: JourneyItem) => /\[.+\]/.test(`${j.date}${j.role}${j.company}`);
-export const isDraftJourney = isDraft;
-// Unfilled "[PLACEHOLDER]" entries are shown only in dev; production hides them.
-export const VISIBLE_JOURNEY: JourneyItem[] = import.meta.env.DEV ? JOURNEY_ITEMS : JOURNEY_ITEMS.filter((j) => !isDraft(j));

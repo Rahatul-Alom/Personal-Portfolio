@@ -14,12 +14,26 @@ export const DEVELOPER_INFO = {
   introDescription:
     'I focus on creating modern web applications, practical business systems and digital experiences that are fast, usable and maintainable.',
   philosophyWords: ['Think clear.', 'Build smart.', 'Ship better.'],
-  philosophySecondary: 'Code is the tool. The solution is the product.',
   status: 'Available for new roles & projects',
   email: 'muhammadrahatulalom@gmail.com',
   github: '',
   linkedin: '',
 };
+
+export const LEARNING = [
+  {
+    name: 'Programming Hero',
+    short: 'PH',
+    url: 'https://www.programming-hero.com',
+    text: 'This is where it started. Building one project after another took me from my first web page to complete full-stack applications, and taught me to keep going when the code didn’t work.',
+  },
+  {
+    name: 'Learn with Sumit',
+    short: 'LWS',
+    url: 'https://learnwithsumit.com',
+    text: 'This is where I went deeper. Clear, patient lessons taught me to ask why something works, not just how, and to care about clean code that other people can read.',
+  },
+];
 
 export const CORE_TECH_LIST = [
   'AI Integration',

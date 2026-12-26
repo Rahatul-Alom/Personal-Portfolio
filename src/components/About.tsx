@@ -1,5 +1,5 @@
-import { Code, Compass, Cpu, Database, Smartphone, Sparkles } from 'lucide-react';
-import { DEVELOPER_INFO as D } from '../data/portfolioData';
+import { ArrowUpRight, Code, Compass, Cpu, Database, GraduationCap, Smartphone, Sparkles } from 'lucide-react';
+import { DEVELOPER_INFO as D, LEARNING } from '../data/portfolioData';
 import { Section } from './Section';
 import { Reveal } from './Reveal';
 
@@ -11,7 +11,6 @@ const SKILLS = [
   { title: 'Mobile apps', text: 'Android and iPhone apps that share one backend with the web.', Icon: Smartphone },
   { title: 'Problem solving', text: 'Turning real business requirements into maintainable software.', Icon: Compass },
 ];
-const FACTS = [['Name', D.name], ['Role', D.title], ['Location', 'Global / Remote'], ['Focus', 'AI integration · Web & mobile apps · Business systems'], ['Status', D.status]];
 
 export const About = () => (
   <Section id="about" alt eyebrow="About" title={D.introHeadline} intro={D.introDescription}>
@@ -40,11 +39,21 @@ export const About = () => (
       </div></Reveal>
       <Reveal delay={150} className="lg:col-span-5"><aside>
         <div className="card card-hover p-6 sm:p-8">
-          <h3 className="font-semibold">Quick facts</h3>
-          <dl className="mt-4 divide-y divide-line text-sm">
-            {FACTS.map(([k, v]) => <div key={k} className="flex justify-between gap-6 py-3"><dt className="text-muted">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
-          </dl>
-          <p className="mt-4 rounded-xl bg-subtle px-4 py-3 text-sm text-muted">{D.philosophySecondary}</p>
+          <h3 className="flex items-center gap-2.5 text-xl font-semibold"><GraduationCap className="size-6 shrink-0 text-accent" />Where I learned to code</h3>
+          <p className="mt-3 leading-relaxed text-muted">Every developer has teachers. These two gave me the foundation I still build on.</p>
+          <ul className="mt-6 space-y-6">
+            {LEARNING.map(({ name, short, url, text }) => (
+              <li key={name} className="border-t border-line pt-6">
+                <a href={url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 font-semibold">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 font-mono text-sm text-accent">{short}</span>
+                  <span className="transition-colors group-hover:text-accent">{name}</span>
+                  <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium">I’m grateful to both, and I’m still learning.</p>
         </div>
       </aside></Reveal>
     </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { DEVELOPER_INFO as D } from '../data/portfolioData';
 
@@ -15,7 +15,7 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
-  const [progress, setProgress] = useState(0);
+  const bar = useRef<HTMLDivElement>(null);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
 
   const toggleTheme = () => {
@@ -27,19 +27,21 @@ export const Navbar = () => {
   };
 
   useEffect(() => {
+    let max = 0; // measured only when the page's size changes, not on every scroll event
     const onScroll = () => {
       setScrolled(window.scrollY > 16);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+      // Written straight to the element: re-rendering the navbar on every scroll event made phones stutter.
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
     };
-    onScroll();
+    const size = new ResizeObserver(() => { max = document.documentElement.scrollHeight - window.innerHeight; onScroll(); });
+    size.observe(document.body);
     window.addEventListener('scroll', onScroll, { passive: true });
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
     ['hero', ...NAV.map((n) => n.id)].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
+    return () => { window.removeEventListener('scroll', onScroll); size.disconnect(); io.disconnect(); };
   }, []);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export const Navbar = () => {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${scrolled || open ? 'border-line bg-bg/85 backdrop-blur-lg' : 'border-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${scrolled || open ? 'border-line bg-bg/95 lg:bg-bg/85 lg:backdrop-blur-lg' : 'border-transparent'}`}>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#hero" className="flex items-center gap-2.5 font-semibold" onClick={() => setOpen(false)}>
           <span className="grid size-8 place-items-center rounded-lg bg-accent font-mono text-xs text-accent-fg transition-transform hover:rotate-12">RA</span>
@@ -82,7 +84,7 @@ export const Navbar = () => {
         </div>
       </div>
 
-      <div aria-hidden className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent via-pink-500 to-cyan-500" style={{ width: `${progress * 100}%` }} />
+      <div aria-hidden ref={bar} className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-accent via-pink-500 to-cyan-500 will-change-transform" style={{ transform: 'scaleX(0)' }} />
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="animate-fade-in h-[calc(100dvh-4rem)] overflow-y-auto bg-bg px-5 py-6 lg:hidden">
           {NAV.map((l) => (

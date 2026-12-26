@@ -39,16 +39,24 @@ body { font-family: var(--font-sans); background: var(--bg); color: var(--fg); -
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes gradient { to { background-position: 200% 50%; } }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(16 185 129 / .6); } 100% { box-shadow: 0 0 0 10px rgb(16 185 129 / 0); } }
+@keyframes pulse-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(3.5); opacity: 0; } }
 
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-drift { animation: drift 14s ease-in-out infinite; }
-.animate-blob { animation: blob 16s ease-in-out infinite; }
+.animate-blob { animation: blob 16s ease-in-out infinite; will-change: transform; }
 .animate-spin-slow { animation: spin-slow 6s linear infinite; }
 .blink { animation: blink 1s step-end infinite; }
-.live-dot { animation: pulse-ring 1.8s ease-out infinite; }
+.live-dot { position: relative; }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: pulse-ring 1.8s ease-out infinite; }
+/* Soft colour glow. A gradient looks like a blurred circle but costs phones almost nothing, unlike filter: blur(). Set --g to the colour. */
+.glow { border-radius: 9999px; background: radial-gradient(closest-side, var(--g), color-mix(in srgb, var(--g) 68%, transparent) 38%, color-mix(in srgb, var(--g) 22%, transparent) 70%, transparent); }
 .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
-.loading .rise { animation-play-state: paused; }
+/* Nothing animates behind the intro, or in a section that is off screen (App.tsx sets .offscreen).
+   The classes are listed because a bare * would restyle the whole section each time it scrolls in or out. */
+:is(.loading, .offscreen) :is(.animate-float, .animate-blob, .animate-drift, .animate-spin-slow, .marquee, .grad-text, .blink, .rise),
+:is(.loading, .offscreen) .live-dot::after { animation-play-state: paused !important; }
+/* Phones and tablets: keep the large, full-area effects still so scrolling stays smooth. */
+@media (max-width: 1023px) { .animate-blob, .grad-text, .ai-edge { animation: none !important; will-change: auto; } }
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
 .grad-text { background: linear-gradient(90deg, var(--accent), #ec4899, #06b6d4, var(--accent)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradient 6s linear infinite; }

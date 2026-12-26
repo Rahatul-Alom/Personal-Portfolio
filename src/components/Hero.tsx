@@ -11,9 +11,15 @@ const Typewriter = () => {
   const [i, setI] = useState(0);
   const [n, setN] = useState(0);
   const [del, setDel] = useState(false);
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(false); // types only after the intro, and while on screen
+  const ref = useRef<HTMLSpanElement>(null);
   const still = reduced();
-  useEffect(() => { ready.then(() => setOn(true)); }, []);
+  useEffect(() => {
+    let alive = true;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting));
+    ready.then(() => { if (alive && ref.current) io.observe(ref.current); });
+    return () => { alive = false; io.disconnect(); };
+  }, []);
   useEffect(() => {
     if (still || !on) return;
     const w = ROLES[i];
@@ -26,7 +32,7 @@ const Typewriter = () => {
     }, wait);
     return () => clearTimeout(t);
   }, [i, n, del, still, on]);
-  return <span>{still ? ROLES[0] : ROLES[i].slice(0, n)}<span className="blink ml-0.5 inline-block h-[1.1em] w-0.5 bg-accent align-middle" /></span>;
+  return <span ref={ref}>{still ? ROLES[0] : ROLES[i].slice(0, n)}<span className="blink ml-0.5 inline-block h-[1.1em] w-0.5 bg-accent align-middle" /></span>;
 };
 
 const Count = ({ to }: { to: number }) => {
@@ -65,14 +71,14 @@ export const Hero = () => (
   <section id="hero" className="relative overflow-hidden pb-24 pt-32 sm:pt-40">
     <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="animate-blob absolute -left-24 top-10 size-96 rounded-full bg-accent/25 blur-3xl" />
-      <div className="animate-blob absolute right-0 top-32 size-80 rounded-full bg-pink-500/20 blur-3xl [animation-delay:-5s]" />
-      <div className="animate-blob absolute bottom-0 left-1/3 size-72 rounded-full bg-cyan-500/20 blur-3xl [animation-delay:-10s]" />
+      <div className="glow animate-blob absolute -left-44 -top-10 size-[34rem] [--g:color-mix(in_srgb,var(--accent)_28%,transparent)]" />
+      <div className="glow animate-blob absolute -right-20 top-12 size-[30rem] [--g:rgb(236_72_153/.22)] [animation-delay:-5s]" />
+      <div className="glow animate-blob absolute -bottom-20 left-1/4 size-[28rem] [--g:rgb(6_182_212/.22)] [animation-delay:-10s]" />
     </div>
 
     <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr]">
       <div>
-        <p className="rise inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-4 py-1.5 text-sm text-muted backdrop-blur">
+        <p className="rise inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted">
           <span className="live-dot size-2 rounded-full bg-emerald-500" />{D.status}
         </p>
         <h1 className="rise mt-6 text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl" style={d(100)}>
@@ -103,7 +109,7 @@ export const Hero = () => (
           style={{ '--x': '-22px', '--y': '6px', animationDuration: '15s' } as CSSProperties}>
           <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-surface px-4 py-2"><Sparkles className="size-4 text-pink-500" />AI Integration</span>
         </a>
-        <aside className="card relative p-6 shadow-2xl shadow-accent/15 backdrop-blur sm:p-8" aria-label="Profile summary">
+        <aside className="card relative p-6 shadow-2xl shadow-accent/15 sm:p-8" aria-label="Profile summary">
           <div className="flex items-center gap-4">
             <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl">
               <span className="animate-spin-slow absolute -inset-4 bg-[conic-gradient(from_0deg,var(--accent),#ec4899,#06b6d4,var(--accent))]" />

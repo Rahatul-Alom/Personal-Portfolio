@@ -52,7 +52,7 @@ const Booking = ({ live }: { live?: boolean }) => (
 
 export const MobileScene = () => (
   <Stage w={64} h={43} seconds={9} poster={8.2} tracks={TRACKS}>
-    <Box p={[12, 4, 40, 32]} r={20} className="bg-accent/15 blur-3xl" />
+    <Box p={[6, -2, 52, 44]} r={30} className="glow [--g:color-mix(in_srgb,var(--accent)_22%,transparent)]" />
     {TILES.map(([I, x, y], i) => (
       <Box key={i} p={[x, y, 7.5, 7.5]} r={2} a={`t${i}`} className={`border border-line bg-surface text-accent shadow-xl ${CENTER}`}><Icon i={I} s={3.6} /></Box>
     ))}

@@ -12,7 +12,7 @@ const CORE = SERVICES.filter((s) => !s.featured);
 // The one card with a moving gradient edge, so AI integration is what the eye lands on.
 const AiFeature = ({ s }: { s: ServiceItem }) => (
   <Reveal className="mb-6"><article id="ai" className="relative scroll-mt-24 overflow-clip rounded-3xl p-0.5 shadow-2xl shadow-accent/20">
-    <div aria-hidden className="animate-spin-slow absolute left-1/2 top-1/2 aspect-square w-[300%] lg:w-[150%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(var(--accent),#ec4899,#06b6d4,var(--accent))] [animation-duration:12s]" />
+    <div aria-hidden className="ai-edge animate-spin-slow absolute left-1/2 top-1/2 aspect-square w-[300%] lg:w-[150%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(var(--accent),#ec4899,#06b6d4,var(--accent))] [animation-duration:12s]" />
     <div className="relative grid grid-cols-1 items-center gap-10 rounded-[22px] bg-surface p-6 sm:p-10 lg:grid-cols-2">
       <div>
         <h3 className="flex items-center gap-3 text-3xl font-semibold tracking-tight sm:text-4xl"><Sparkles className="size-8 shrink-0 text-pink-500" /><span className="ai-text">{s.title}</span></h3>

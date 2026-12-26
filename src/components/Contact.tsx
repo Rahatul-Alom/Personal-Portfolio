@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, Copy, Github, Linkedin, Mail, TriangleAlert } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Copy, Github, Linkedin, LoaderCircle, Mail, TriangleAlert } from 'lucide-react';
 import { DEVELOPER_INFO as D } from '../data/portfolioData';
 import { Section } from './Section';
 import { Reveal } from './Reveal';
 
-type Status = 'idle' | 'sending' | 'sent' | 'opened' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 // `website` is a honeypot: hidden from people, so only bots fill it in.
-const EMPTY = { name: '', email: '', type: 'Web Application', message: '', website: '' };
+const EMPTY = { name: '', email: '', type: 'SaaS / ERP / POS', message: '', website: '' };
 
 export const Contact = () => {
   const [f, setF] = useState(EMPTY);
@@ -21,21 +21,18 @@ export const Contact = () => {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
     setStatus('sending');
     try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: f.name, email: f.email, projectType: f.type, message: f.message, website: f.website }) });
-      const data = await r.json().catch(() => null) as { ok?: boolean; error?: string } | null;
-      if (r.ok && data?.ok) { setStatus('sent'); setF(EMPTY); return; }
-      if (data?.error !== 'not_configured') throw new Error(String(r.status));
-      // Server has no Gmail/Telegram credentials yet: fall back to the visitor's email app.
-      const body = `${f.message}\n\n— ${f.name} (${f.email})`;
-      window.location.href = `mailto:${D.email}?subject=${encodeURIComponent(`${f.type} inquiry from ${f.name}`)}&body=${encodeURIComponent(body)}`;
-      setStatus('opened');
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: f.name, email: f.email, projectType: f.type, message: f.message, website: f.website }), signal: AbortSignal.timeout(25000) });
+      const data = await r.json().catch(() => null) as { ok?: boolean } | null;
+      if (!r.ok || !data?.ok) throw new Error(String(r.status));
+      setStatus('sent');
+      setF(EMPTY);
     } catch { setStatus('error'); }
   };
 
   const social = [{ href: D.github, label: 'GitHub', Icon: Github }, { href: D.linkedin, label: 'LinkedIn', Icon: Linkedin }].filter((s) => s.href);
-  const done = status === 'sent' || status === 'opened';
 
   return (
     <Section id="contact" eyebrow="Get in touch" title="Let’s build something useful."
@@ -59,11 +56,11 @@ export const Contact = () => {
         </div></Reveal>
 
         <Reveal delay={150} className="lg:col-span-7"><div className="card p-6 sm:p-8">
-          {done ? (
+          {status === 'sent' ? (
             <div className="py-10 text-center" role="status">
               <CheckCircle2 className="mx-auto size-12 text-emerald-500" />
-              <h3 className="mt-4 text-2xl font-semibold">{status === 'sent' ? 'Message sent' : 'Almost there'}</h3>
-              <p className="mx-auto mt-2 max-w-sm text-muted">{status === 'sent' ? 'Thanks for reaching out — I’ll reply to your email soon.' : 'Your email app should have opened with the message ready. Press send there to finish.'}</p>
+              <h3 className="mt-4 text-2xl font-semibold">Message sent</h3>
+              <p className="mx-auto mt-2 max-w-sm text-muted">Thanks for reaching out — I’ll reply to your email soon.</p>
               <button onClick={() => setStatus('idle')} className="btn-ghost mt-6">Write another message</button>
             </div>
           ) : (
@@ -77,10 +74,11 @@ export const Contact = () => {
               </div>
               <div><label htmlFor="c-type" className="mb-1.5 block text-sm font-medium">What do you need?</label>
                 <select id="c-type" className="field" value={f.type} onChange={set('type')}>
-                  <option value="Web Application">Web application (Next.js / React)</option>
-                  <option value="AI Integration">AI integration</option>
+                  <option value="SaaS / ERP / POS">SaaS / ERP / POS system</option>
+                  <option value="E-commerce">E-commerce website</option>
+                  <option value="Custom Web App">Custom web app</option>
                   <option value="Mobile App">Mobile app (Android / iPhone)</option>
-                  <option value="SaaS / ERP System">Business system (Laravel / PHP)</option>
+                  <option value="AI Integration">AI integration</option>
                   <option value="Backend / API">Backend & database (Express / MySQL / MongoDB)</option>
                   <option value="Full-Time Role">Full-time or contract role</option>
                   <option value="Other">Something else</option>
@@ -93,7 +91,7 @@ export const Contact = () => {
                 </p>
               )}
               <button type="submit" disabled={status === 'sending'} className="btn-primary w-full !py-3">
-                {status === 'sending' ? 'Sending…' : <>Send message <ArrowRight className="size-4" /></>}
+                {status === 'sending' ? <><LoaderCircle className="size-4 animate-spin" />Sending…</> : <>Send message <ArrowRight className="size-4" /></>}
               </button>
             </form>
           )}

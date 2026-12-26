@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* dark: classes follow the site theme button, not the device setting. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

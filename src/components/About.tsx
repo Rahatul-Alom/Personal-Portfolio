@@ -1,7 +1,8 @@
-import { ArrowUpRight, Code, Compass, Cpu, Database, GraduationCap, Smartphone, Sparkles } from 'lucide-react';
-import { DEVELOPER_INFO as D, LEARNING } from '../data/portfolioData';
+import { Code, Compass, Cpu, Database, Layers, MessageCircle, ShieldCheck, Smartphone, Sparkles, Target, Wrench } from 'lucide-react';
+import { DEVELOPER_INFO as D } from '../data/portfolioData';
 import { Section } from './Section';
 import { Reveal } from './Reveal';
+// import { LearningCard } from './LearningCard';
 
 const SKILLS = [
   { title: 'AI integration', text: 'Chatbots, live data analysis and smart suggestions built into real products.', Icon: Sparkles },
@@ -10,6 +11,15 @@ const SKILLS = [
   { title: 'Database', text: 'Relational modeling in MySQL and flexible MongoDB documents.', Icon: Database },
   { title: 'Mobile apps', text: 'Android and iPhone apps that share one backend with the web.', Icon: Smartphone },
   { title: 'Problem solving', text: 'Turning real business requirements into maintainable software.', Icon: Compass },
+];
+
+const REASONS = [
+  { title: 'One developer for the whole product', text: 'Website, mobile app, backend and database, built to work together from day one.', Icon: Layers },
+  { title: 'Your business comes first', text: 'I learn how your team works before I write code, so the software fits the way you already do things.', Icon: Target },
+  { title: 'AI where it helps', text: 'Chatbots, live data analysis and smart suggestions, added only where they save you time.', Icon: Sparkles },
+  { title: 'Checked before release', text: 'I review the design, code, quality and security before anything reaches your customers.', Icon: ShieldCheck },
+  { title: 'Clear updates at every step', text: 'You always know what is done, what comes next and what I need from you.', Icon: MessageCircle },
+  { title: 'Easy to grow later', text: 'Clean, organised code, so new features can be added without starting over.', Icon: Wrench },
 ];
 
 export const About = () => (
@@ -38,23 +48,26 @@ export const About = () => (
         </div>
       </div></Reveal>
       <Reveal delay={150} className="lg:col-span-5"><aside>
-        <div className="card card-hover p-6 sm:p-8">
-          <h3 className="flex items-center gap-2.5 text-xl font-semibold"><GraduationCap className="size-6 shrink-0 text-accent" />Where I learned to code</h3>
-          <p className="mt-3 leading-relaxed text-muted">Every developer has teachers. These two gave me the foundation I still build on.</p>
-          <ul className="mt-6 space-y-6">
-            {LEARNING.map(({ name, short, url, text }) => (
-              <li key={name} className="border-t border-line pt-6">
-                <a href={url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 font-semibold">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 font-mono text-sm text-accent">{short}</span>
-                  <span className="transition-colors group-hover:text-accent">{name}</span>
-                  <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
+        <div className="card p-6 sm:p-8">
+          <h3 className="text-xl font-semibold">Why choose me</h3>
+          <div className="mt-5 flex items-center gap-4 rounded-2xl bg-accent/10 p-5">
+            <p className="text-5xl font-semibold tracking-tight text-accent">5+</p>
+            <p className="leading-snug"><span className="block font-semibold">years of experience</span><span className="text-sm text-muted">building software for real businesses</span></p>
+          </div>
+          <ul className="mt-7 space-y-6">
+            {REASONS.map(({ title, text, Icon }) => (
+              <li key={title} className="flex gap-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent"><Icon className="size-5" /></span>
+                <div>
+                  <h4 className="font-semibold">{title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
-          <p className="mt-6 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium">I’m grateful to both, and I’m still learning.</p>
+          <a href="#contact" className="btn-primary mt-8 w-full !py-3">Discuss your project</a>
         </div>
+        {/* <LearningCard /> */}
       </aside></Reveal>
     </div>
   </Section>

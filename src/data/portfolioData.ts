@@ -14,7 +14,7 @@ export const DEVELOPER_INFO = {
   introDescription:
     'I focus on creating modern web applications, practical business systems and digital experiences that are fast, usable and maintainable.',
   philosophyWords: ['Think clear.', 'Build smart.', 'Ship better.'],
-  status: 'Available for new roles & projects',
+  status: 'Available for new projects',
   email: 'muhammadrahatulalom@gmail.com',
   github: '',
   linkedin: '',
@@ -298,7 +298,7 @@ export const PROJECTS: Project[] = [
 export const JOURNEY_ITEMS: JourneyItem[] = [
   {
     number: '01',
-    date: '2024 – Present',
+    date: '2021 – Present',
     role: 'Full-Stack Developer',
     company: 'Upwork',
     description:
